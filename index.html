@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Binod Bihari Mahto Koyalanchal University, Dhanbad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #0f2044;
+  --navy-mid: #1a3260;
+  --gold: #a8883a;
+  --gold-light: #c4a24d;
+  --gold-pale: #f7f0e0;
+  --cream: #faf8f4;
+  --white: #ffffff;
+  --gray-100: #f4f2ee;
+  --gray-200: #e8e4dc;
+  --gray-400: #9e9890;
+  --gray-600: #6b6560;
+  --gray-800: #3a3530;
+  --text: #1e1c18;
+  --px: 48px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ══ TOPBAR ══ */
+.topbar {
+  background: var(--navy);
+  color: #c4cfe0;
+  font-size: 12px;
+  padding: 7px var(--px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  letter-spacing: 0.03em;
+}
+.topbar a { color: #c4cfe0; transition: color .15s; }
+.topbar a:hover { color: #fff; }
+.topbar-left { display: flex; gap: 14px; align-items: center; }
+.topbar-left .sep { color: rgba(196,207,224,0.3); }
+.topbar-right { display: flex; gap: 16px; }
+
+/* ══ HEADER ══ */
+header {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 0 var(--px);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 88px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 1px 8px rgba(15,32,68,0.06);
+}
+.logo-mark {
+  width: 58px; height: 58px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo-mark svg { width: 30px; height: 30px; }
+.logo-text { flex: 1; min-width: 0; }
+.logo-text h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.15;
+}
+.logo-text p {
+  font-size: 11px;
+  color: var(--gray-600);
+  margin-top: 2px;
+}
+.header-right { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+.btn {
+  padding: 8px 18px;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  transition: all .15s;
+  border: none;
+  white-space: nowrap;
+  display: inline-block;
+}
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--navy-mid); }
+.btn-gold { background: var(--gold); color: #fff; }
+.btn-gold:hover { background: var(--gold-light); }
+.btn-outline { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
+.btn-outline:hover { background: var(--navy); color: #fff; }
+
+/* hamburger button */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 40px; height: 40px;
+  cursor: pointer;
+  gap: 5px;
+  background: none;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 4px;
+  padding: 0;
+  flex-shrink: 0;
+  transition: border-color .15s;
+}
+.hamburger:hover { border-color: var(--navy); }
+.hamburger span {
+  display: block;
+  width: 18px; height: 1.5px;
+  background: var(--navy);
+  border-radius: 2px;
+  transition: all .25s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ══ DESKTOP NAV ══ */
+nav {
+  background: var(--cream);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 0 var(--px);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+nav a {
+  padding: 13px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-600);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all .15s;
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+}
+nav a:hover { color: var(--navy); }
+nav a.active { color: var(--navy); border-bottom-color: var(--gold); font-weight: 600; }
+
+/* ══ MOBILE NAV DRAWER ══ */
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+  box-shadow: 0 8px 20px rgba(15,32,68,0.12);
+  position: fixed;
+  top: 68px;
+  left: 0; right: 0;
+  z-index: 190;
+  max-height: calc(100vh - 68px);
+  overflow-y: auto;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  padding: 14px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-800);
+  border-bottom: 1px solid var(--gray-100);
+  transition: background .12s;
+}
+.mobile-nav a:last-child { border-bottom: none; }
+.mobile-nav a:hover { background: var(--cream); color: var(--navy); }
+.mobile-nav a.active { color: var(--navy); font-weight: 600; border-left: 3px solid var(--gold); padding-left: 21px; }
+
+/* ══ HERO ══ */
+.hero {
+  background: var(--cream);
+  padding: 80px var(--px) 72px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 64px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 48%;
+  background: linear-gradient(135deg, transparent 0%, rgba(168,136,58,0.04) 100%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 28px; height: 1.5px;
+  background: var(--gold);
+}
+.hero h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 50px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.hero h2 em { font-style: italic; color: var(--gold); }
+.hero-desc {
+  font-size: 15px;
+  color: var(--gray-600);
+  line-height: 1.8;
+  max-width: 440px;
+  margin-bottom: 30px;
+}
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.stat-box {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  padding: 24px 18px;
+  text-align: center;
+  transition: border-color .2s;
+}
+.stat-box:hover { border-color: var(--gold); }
+.stat-box .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+}
+.stat-box .lbl { font-size: 11px; color: var(--gray-400); margin-top: 5px; text-transform: uppercase; letter-spacing: 0.06em; }
+.stat-box .sub { font-size: 11px; color: var(--gold); margin-top: 3px; font-weight: 500; }
+
+/* ══ ACCRED STRIP ══ */
+.accred-strip {
+  background: var(--navy);
+  padding: 16px var(--px);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.accred-label { font-size: 10px; color: rgba(196,207,224,0.5); text-transform: uppercase; letter-spacing: 0.12em; }
+.accred-item { display: flex; align-items: center; gap: 7px; color: #c4cfe0; font-size: 12.5px; font-weight: 500; }
+.accred-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+.accred-divider { width: 1px; height: 14px; background: rgba(255,255,255,0.1); }
+
+/* ══ SECTIONS ══ */
+section { padding: 64px var(--px); }
+section.alt { background: var(--cream); }
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.1;
+}
+.sec-rule { display: block; width: 34px; height: 2px; background: var(--gold); margin-top: 9px; }
+.sec-more {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid var(--navy);
+  padding-bottom: 1px;
+  transition: color .15s, border-color .15s;
+  white-space: nowrap;
+}
+.sec-more:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ══ QUICK LINKS ══ */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.quick-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 5px;
+  padding: 26px 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s;
+  display: block;
+}
+.quick-card:hover { border-color: var(--navy); transform: translateY(-2px); }
+.quick-icon-wrap {
+  width: 46px; height: 46px;
+  background: var(--gray-100);
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  display: flex; align-items: center; justify-content: center;
+}
+.quick-icon-wrap svg { width: 21px; height: 21px; stroke: var(--navy); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.quick-card h3 { font-size: 14px; font-weight: 600; color: var(--navy); }
+.quick-card p { font-size: 12px; color: var(--gray-400); margin-top: 4px; }
+
+/* ══ FACULTIES ══ */
+.fac-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+.fac-card {
+  border: 1px solid var(--gray-200);
+  border-radius: 5px;
+  padding: 22px 14px;
+  text-align: center;
+  background: var(--white);
+  transition: all .2s;
+  cursor: pointer;
+}
+.fac-card:hover { border-color: var(--gold); background: var(--gold-pale); }
+.fac-ic {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gray-200);
+  margin: 0 auto 11px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--cream);
+}
+.fac-ic svg { width: 20px; height: 20px; stroke: var(--navy); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.fac-card h3 { font-size: 13px; font-weight: 600; color: var(--navy); }
+.fac-card p { font-size: 11px; color: var(--gray-400); margin-top: 3px; line-height: 1.5; }
+
+/* ══ CONTENT GRID ══ */
+.content-grid { display: grid; grid-template-columns: 1fr 0.85fr; gap: 28px; }
+
+/* ══ NOTICE BOARD ══ */
+.notice-board { background: var(--white); border: 1px solid var(--gray-200); border-radius: 6px; overflow: hidden; }
+.notice-header { background: var(--navy); padding: 18px 22px; }
+.notice-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; color: #fff; }
+.notice-header p { font-size: 12px; color: rgba(196,207,224,0.65); margin-top: 2px; }
+.notice-list { list-style: none; }
+.notice-item {
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--gray-100);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  transition: background .15s;
+}
+.notice-item:last-child { border-bottom: none; }
+.notice-item:hover { background: var(--cream); }
+.notice-date {
+  background: var(--gold-pale);
+  border: 1px solid rgba(168,136,58,0.22);
+  border-radius: 3px;
+  padding: 5px 9px;
+  text-align: center;
+  flex-shrink: 0;
+  min-width: 46px;
+}
+.notice-date .day { font-size: 16px; font-weight: 700; color: var(--navy); font-family: 'Cormorant Garamond', serif; line-height: 1; }
+.notice-date .mon { font-size: 9px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+.notice-text { font-size: 13px; color: var(--gray-800); line-height: 1.5; }
+.badge-new {
+  display: inline-block;
+  background: var(--gold);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 2px;
+  margin-left: 6px;
+  vertical-align: middle;
+  letter-spacing: 0.04em;
+}
+
+/* ══ VC CARD ══ */
+.vc-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 6px; overflow: hidden; }
+.vc-top { background: var(--gold-pale); border-bottom: 1px solid rgba(168,136,58,0.18); padding: 20px 22px; display: flex; gap: 14px; align-items: center; }
+.vc-avatar {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+.vc-name { font-size: 14px; font-weight: 600; color: var(--navy); }
+.vc-role { font-size: 11.5px; color: var(--gray-600); margin-top: 3px; line-height: 1.4; }
+.vc-body { padding: 20px 22px; }
+.vc-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16.5px;
+  font-style: italic;
+  color: var(--gray-800);
+  line-height: 1.7;
+  border-left: 3px solid var(--gold);
+  padding-left: 16px;
+}
+.vc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+.vc-stat { background: var(--cream); border-radius: 4px; padding: 12px; text-align: center; }
+.vc-stat .n { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--navy); line-height: 1; }
+.vc-stat .l { font-size: 10px; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 3px; }
+
+/* ══ NEWS ══ */
+.news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.news-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 5px; overflow: hidden; transition: border-color .2s; }
+.news-card:hover { border-color: var(--navy); }
+.news-accent { height: 4px; background: var(--navy); }
+.news-card.featured .news-accent { background: var(--gold); }
+.news-body { padding: 18px; }
+.news-tag {
+  display: inline-block;
+  background: var(--gray-100);
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+.news-card.featured .news-tag { background: var(--gold-pale); color: var(--gold); }
+.news-title { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.55; margin-bottom: 10px; }
+.news-meta { font-size: 11px; color: var(--gray-400); }
+
+/* ══ FOOTER ══ */
+footer { background: var(--navy); color: #c4cfe0; padding: 52px var(--px) 0; }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 36px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-brand h3 { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 11px; line-height: 1.25; }
+.footer-brand p { font-size: 13px; line-height: 1.8; }
+.footer-contact { margin-top: 14px; font-size: 12.5px; }
+.footer-contact div { margin-top: 5px; }
+.footer-col h4 { font-size: 10px; font-weight: 700; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 14px; }
+.footer-col a { display: block; font-size: 13px; color: #c4cfe0; margin-bottom: 8px; transition: color .15s; }
+.footer-col a:hover { color: var(--gold-light); }
+.footer-bottom {
+  padding: 18px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(196,207,224,0.45);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.footer-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.badge { border: 1px solid rgba(196,160,77,0.28); color: var(--gold-light); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 2px; }
+
+/* ════════════════════════════════════
+   TABLET  ≤ 1024px
+════════════════════════════════════ */
+@media (max-width: 1024px) {
+  :root { --px: 32px; }
+
+  .topbar-right a:nth-child(n+3) { display: none; }
+  .logo-text p { display: none; }
+  .header-right .btn-outline { display: none; }
+
+  .hero { grid-template-columns: 1fr; gap: 40px; padding: 60px var(--px) 52px; }
+  .hero::after { display: none; }
+  .hero h2 { font-size: 44px; }
+  .hero-desc { max-width: 100%; }
+  .hero-stats { grid-template-columns: repeat(4, 1fr); }
+
+  .accred-strip { gap: 16px; }
+  .accred-divider { display: none; }
+
+  .quick-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .fac-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .content-grid { grid-template-columns: 1fr; }
+
+  .news-grid { grid-template-columns: repeat(2, 1fr); }
+  .news-card:nth-child(3) { display: none; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+/* ════════════════════════════════════
+   MOBILE  ≤ 768px
+════════════════════════════════════ */
+@media (max-width: 768px) {
+  :root { --px: 20px; }
+
+  .topbar { display: none; }
+
+  header { height: 68px; padding: 0 var(--px); gap: 12px; }
+  .logo-mark { width: 44px; height: 44px; }
+  .logo-mark svg { width: 22px; height: 22px; }
+  .logo-text h1 { font-size: 14px; line-height: 1.2; }
+  .header-right { display: none; }
+  .hamburger { display: flex; }
+
+  nav { display: none; }
+  .mobile-nav { top: 68px; }
+
+  .hero { padding: 44px var(--px) 40px; gap: 32px; }
+  .hero h2 { font-size: 34px; }
+  .hero-desc { font-size: 14px; margin-bottom: 24px; }
+  .hero-stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-box { padding: 18px 12px; }
+  .stat-box .num { font-size: 30px; }
+
+  .accred-strip { flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px var(--px); }
+
+  section { padding: 44px var(--px); }
+  .sec-title { font-size: 26px; }
+  .sec-head { flex-direction: column; align-items: flex-start; margin-bottom: 24px; }
+
+  .quick-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .quick-card { padding: 20px 12px; }
+
+  .fac-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .content-grid { grid-template-columns: 1fr; gap: 20px; }
+  .notice-item { padding: 12px 16px; gap: 10px; }
+
+  .vc-stats { grid-template-columns: repeat(4, 1fr); }
+
+  .news-grid { grid-template-columns: 1fr; }
+  .news-card:nth-child(3) { display: block; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  footer { padding: 40px var(--px) 0; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+
+/* ════════════════════════════════════
+   SMALL MOBILE  ≤ 420px
+════════════════════════════════════ */
+@media (max-width: 420px) {
+  :root { --px: 16px; }
+
+  .logo-text h1 { font-size: 12.5px; }
+
+  .hero h2 { font-size: 28px; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; text-align: center; }
+  .stat-box .num { font-size: 26px; }
+  .stat-box { padding: 14px 10px; }
+
+  .quick-grid { grid-template-columns: 1fr 1fr; }
+  .quick-card { padding: 16px 8px; }
+  .quick-card h3 { font-size: 13px; }
+
+  .fac-grid { grid-template-columns: 1fr 1fr; }
+
+  .vc-stats { grid-template-columns: 1fr 1fr; }
+
+  .notice-date { min-width: 40px; padding: 4px 7px; }
+  .notice-text { font-size: 12.5px; }
+}
+</style>
+</head>
+<body>
+
+<!-- UTILITY BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span>Established 2017</span>
+    <span class="sep">|</span>
+    <span>Dhanbad, Jharkhand</span>
+    <span class="sep">|</span>
+    <span>State University, Govt. of Jharkhand</span>
+  </div>
+  <div class="topbar-right">
+    <a href="#">Student Portal</a>
+    <a href="#">Exam Results</a>
+    <a href="#">Admission 2025</a>
+    <a href="#">RTI</a>
+    <a href="mailto:registrarbbmku@gmail.com">registrarbbmku@gmail.com</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-mark">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 4L4 10v12l12 6 12-6V10L16 4Z" stroke="#a8883a" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M16 4v18M4 10l12 6 12-6" stroke="#a8883a" stroke-width="1.5" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="logo-text">
+    <h1>Binod Bihari Mahto Koyalanchal University</h1>
+    <p>बिनोद बिहारी महतो कोयलांचल विश्वविद्यालय, धनबाद &nbsp;&middot;&nbsp; Dhanbad, Jharkhand</p>
+  </div>
+  <div class="header-right">
+    <button class="btn btn-outline" onclick="window.location='tel:03264000998'">0326-4000998</button>
+    <button class="btn btn-gold">Apply Now</button>
+  </div>
+  <button class="hamburger" id="menuBtn" aria-label="Open navigation menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- MOBILE NAV DRAWER -->
+<div class="mobile-nav" id="mobileNav" role="navigation">
+  <a href="#" class="active">Home</a>
+  <a href="#">About BBMKU</a>
+  <a href="#">Administration</a>
+  <a href="#">Academics</a>
+  <a href="#">Colleges</a>
+  <a href="#">Research</a>
+  <a href="#">Examinations</a>
+  <a href="#">Student Life</a>
+  <a href="#">Notices</a>
+  <a href="#">NIRF</a>
+</div>
+
+<!-- DESKTOP NAV -->
+<nav role="navigation" aria-label="Main navigation">
+  <a href="#" class="active">Home</a>
+  <a href="#">About BBMKU</a>
+  <a href="#">Administration</a>
+  <a href="#">Academics</a>
+  <a href="#">Colleges</a>
+  <a href="#">Research</a>
+  <a href="#">Examinations</a>
+  <a href="#">Student Life</a>
+  <a href="#">Notices</a>
+  <a href="#">NIRF</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Jharkhand&rsquo;s Premier University</div>
+    <h2>Knowledge,<br><em>Character</em> &amp;<br>Excellence.</h2>
+    <p class="hero-desc">
+      Serving the Koyalanchal region with world-class education across sciences, humanities, commerce, law, and professional programs. UGC recognised. Affiliated with 75+ colleges across Dhanbad, Bokaro, and Giridih.
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-navy">Explore Programs</button>
+      <button class="btn btn-outline">View Colleges</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-box">
+      <div class="num">75+</div>
+      <div class="lbl">Affiliated Colleges</div>
+      <div class="sub">Across 3 Districts</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">50K+</div>
+      <div class="lbl">Students Enrolled</div>
+      <div class="sub">UG &middot; PG &middot; PhD</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">5</div>
+      <div class="lbl">Academic Faculties</div>
+      <div class="sub">20+ Departments</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">UGC</div>
+      <div class="lbl">Recognised</div>
+      <div class="sub">Sec. 2(f) &amp; 12(B)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCREDITATION STRIP -->
+<div class="accred-strip">
+  <span class="accred-label">Recognised by</span>
+  <div class="accred-item"><div class="accred-dot"></div>UGC &mdash; University Grants Commission</div>
+  <div class="accred-divider"></div>
+  <div class="accred-item"><div class="accred-dot"></div>NAAC Accredited</div>
+  <div class="accred-divider"></div>
+  <div class="accred-item"><div class="accred-dot"></div>NIRF Ranked</div>
+  <div class="accred-divider"></div>
+  <div class="accred-item"><div class="accred-dot"></div>AISHE Registered</div>
+  <div class="accred-divider"></div>
+  <div class="accred-item"><div class="accred-dot"></div>NEP 2020 Compliant</div>
+</div>
+
+<!-- QUICK LINKS -->
+<section>
+  <div class="sec-head">
+    <div>
+      <div class="sec-title">Quick Access</div>
+      <span class="sec-rule"></span>
+    </div>
+  </div>
+  <div class="quick-grid">
+    <a class="quick-card" href="#">
+      <div class="quick-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      </div>
+      <h3>Admission 2025&ndash;26</h3>
+      <p>Apply for UG, PG and PhD</p>
+    </a>
+    <a class="quick-card" href="#">
+      <div class="quick-icon-wrap">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <h3>Examination Results</h3>
+      <p>Check semester results</p>
+    </a>
+    <a class="quick-card" href="#">
+      <div class="quick-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+      </div>
+      <h3>Syllabus &amp; Courses</h3>
+      <p>FYUGP, CBCS, PG, PhD</p>
+    </a>
+    <a class="quick-card" href="#">
+      <div class="quick-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3>College Directory</h3>
+      <p>Find affiliated colleges</p>
+    </a>
+  </div>
+</section>
+
+<!-- FACULTIES -->
+<section class="alt">
+  <div class="sec-head">
+    <div>
+      <div class="sec-title">Academic Faculties</div>
+      <span class="sec-rule"></span>
+    </div>
+    <a href="#" class="sec-more">All Departments</a>
+  </div>
+  <div class="fac-grid">
+    <div class="fac-card">
+      <div class="fac-ic">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M20.188 10.934l-1.678-.949a7.95 7.95 0 000-3.97l1.678-.949A1 1 0 0021 4a1 1 0 00-.5-.866l-7-4a1 1 0 00-1 0l-7 4A1 1 0 005 4a1 1 0 00.812.866l1.678.949a7.95 7.95 0 000 3.97l-1.678.949A1 1 0 004 10.866V13a1 1 0 00.5.866l7 4a1 1 0 001 0l7-4A1 1 0 0020 13v-2.134a1 1 0 00-.812-.932z"/></svg>
+      </div>
+      <h3>Science</h3>
+      <p>Physics, Chemistry, Mathematics, Biology</p>
+    </div>
+    <div class="fac-card">
+      <div class="fac-ic">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+      </div>
+      <h3>Social Science</h3>
+      <p>Economics, Political Sc., Geography</p>
+    </div>
+    <div class="fac-card">
+      <div class="fac-ic">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <h3>Humanities</h3>
+      <p>Hindi, English, History, Philosophy</p>
+    </div>
+    <div class="fac-card">
+      <div class="fac-ic">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      </div>
+      <h3>Commerce</h3>
+      <p>Accounting, Finance, Management</p>
+    </div>
+    <div class="fac-card">
+      <div class="fac-ic">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .9h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.36a16 16 0 006.72 6.72l1.72-1.71a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <h3>Education &amp; Law</h3>
+      <p>B.Ed, LLB, Nursing, Pharmacy</p>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICES + VC MESSAGE -->
+<section>
+  <div class="sec-head">
+    <div>
+      <div class="sec-title">Notices &amp; Announcements</div>
+      <span class="sec-rule"></span>
+    </div>
+    <a href="#" class="sec-more">All Notices</a>
+  </div>
+  <div class="content-grid">
+    <div class="notice-board">
+      <div class="notice-header">
+        <h3>Official Notice Board</h3>
+        <p>Latest circulars and university announcements</p>
+      </div>
+      <ul class="notice-list">
+        <li class="notice-item">
+          <div class="notice-date"><div class="day">22</div><div class="mon">Apr</div></div>
+          <div class="notice-text">FYUGP 2025&ndash;29 Admission Notice &mdash; Applications open until 31 May 2025<span class="badge-new">NEW</span></div>
+        </li>
+        <li class="notice-item">
+          <div class="notice-date"><div class="day">18</div><div class="mon">Apr</div></div>
+          <div class="notice-text">Ph.D Entrance Examination Schedule 2025 released &mdash; Download hall ticket from student portal</div>
+        </li>
+        <li class="notice-item">
+          <div class="notice-date"><div class="day">14</div><div class="mon">Apr</div></div>
+          <div class="notice-text">Semester V Examination Results for BA, BSc and BCom published<span class="badge-new">NEW</span></div>
+        </li>
+        <li class="notice-item">
+          <div class="notice-date"><div class="day">10</div><div class="mon">Apr</div></div>
+          <div class="notice-text">University Holiday Calendar 2025 &mdash; View full academic year schedule</div>
+        </li>
+        <li class="notice-item">
+          <div class="notice-date"><div class="day">05</div><div class="mon">Apr</div></div>
+          <div class="notice-text">NIRF 2025 data submission completed &mdash; National Ranking outcome pending</div>
+        </li>
+        <li class="notice-item">
+          <div class="notice-date"><div class="day">01</div><div class="mon">Apr</div></div>
+          <div class="notice-text">NEP 2020 Implementation Report submitted to UGC for academic year 2024&ndash;25</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="vc-card">
+      <div class="vc-top">
+        <div class="vc-avatar">VC</div>
+        <div>
+          <div class="vc-name">Vice Chancellor</div>
+          <div class="vc-role">Binod Bihari Mahto Koyalanchal University<br>Dhanbad, Jharkhand</div>
+        </div>
+      </div>
+      <div class="vc-body">
+        <div class="vc-quote">
+          &ldquo;BBMKU stands as a beacon of knowledge and opportunity for the Koyalanchal region. Our commitment is to provide quality education rooted in academic excellence, research, and the holistic development of every student.&rdquo;
+        </div>
+        <div class="vc-stats">
+          <div class="vc-stat"><div class="n">7</div><div class="l">Districts Served</div></div>
+          <div class="vc-stat"><div class="n">2017</div><div class="l">Established</div></div>
+          <div class="vc-stat"><div class="n">75+</div><div class="l">Colleges</div></div>
+          <div class="vc-stat"><div class="n">50K+</div><div class="l">Students</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="alt">
+  <div class="sec-head">
+    <div>
+      <div class="sec-title">Latest News</div>
+      <span class="sec-rule"></span>
+    </div>
+    <a href="#" class="sec-more">All News</a>
+  </div>
+  <div class="news-grid">
+    <div class="news-card featured">
+      <div class="news-accent"></div>
+      <div class="news-body">
+        <span class="news-tag">Admissions</span>
+        <div class="news-title">Admissions open for FYUGP 2025&ndash;2029 across all constituent colleges of BBMKU</div>
+        <div class="news-meta">April 22, 2025 &nbsp;&middot;&nbsp; Admission Cell</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-accent"></div>
+      <div class="news-body">
+        <span class="news-tag">Research</span>
+        <div class="news-title">University signs MoU with Dhanbad-based research institutes for collaborative Ph.D programs</div>
+        <div class="news-meta">April 15, 2025 &nbsp;&middot;&nbsp; Research Wing</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-accent"></div>
+      <div class="news-body">
+        <span class="news-tag">Events</span>
+        <div class="news-title">Annual Sports Meet 2025 concludes with record participation from over 60 affiliated colleges</div>
+        <div class="news-meta">April 10, 2025 &nbsp;&middot;&nbsp; Sports Committee</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Binod Bihari Mahto Koyalanchal University</h3>
+      <p>A UGC recognised State University established by the Government of Jharkhand, serving the Koyalanchal region with quality higher education across Dhanbad, Bokaro and Giridih districts since 2017.</p>
+      <div class="footer-contact">
+        <div>Phone: 0326-4000998</div>
+        <div>Email: registrarbbmku@gmail.com</div>
+        <div>Dhanbad, Jharkhand &mdash; 826001</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="#">About BBMKU</a>
+      <a href="#">Vision &amp; Mission</a>
+      <a href="#">Act &amp; Statutes</a>
+      <a href="#">List of Vice Chancellors</a>
+      <a href="#">NIRF</a>
+      <a href="#">Audit Reports</a>
+    </div>
+    <div class="footer-col">
+      <h4>Academics</h4>
+      <a href="#">Colleges</a>
+      <a href="#">Departments</a>
+      <a href="#">Syllabus</a>
+      <a href="#">Academic Calendar</a>
+      <a href="#">Library</a>
+      <a href="#">Research Programs</a>
+    </div>
+    <div class="footer-col">
+      <h4>Students</h4>
+      <a href="#">Admissions</a>
+      <a href="#">Exam Results</a>
+      <a href="#">Scholarships</a>
+      <a href="#">NSS &amp; NCC</a>
+      <a href="#">Student Grievance</a>
+      <a href="#">Student Portal</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>&copy; 2025 Binod Bihari Mahto Koyalanchal University, Dhanbad, Jharkhand. All rights reserved.</div>
+    <div class="footer-badges">
+      <span class="badge">UGC</span>
+      <span class="badge">NAAC</span>
+      <span class="badge">NIRF</span>
+      <span class="badge">AISHE</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+
+  menuBtn.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    menuBtn.classList.toggle('open', isOpen);
+    menuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+  });
+
+  mobileNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      menuBtn.classList.remove('open');
+      menuBtn.setAttribute('aria-label', 'Open navigation menu');
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!menuBtn.contains(e.target) && !mobileNav.contains(e.target)) {
+      mobileNav.classList.remove('open');
+      menuBtn.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
